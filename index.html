@@ -532,11 +532,13 @@ tailwind.config = {
   <section id="presentes-sec" class="py-14 sm:py-20 bg-cream">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600 block mb-2">Nossa Lua de Mel</span>
-        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-olive-900 mb-3">Cotas da Lua de Mel ✈️</h2>
-        <p class="text-olive-700 text-sm sm:text-base">
-          Sua presença é o nosso maior presente! Se desejar nos mimar, criamos cotas simbólicas para nossa lua de mel — ou contribua com o valor que preferir. Dá para presentear pelo PIX ou no cartão de crédito, com opção de parcelar.
-        </p>
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600 block mb-2">Lista de Presentes</span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-olive-900 mb-3">Nossa Lua de Mel</h2>
+        <div class="text-olive-700 text-sm sm:text-base space-y-3">
+          <p>O que mais desejamos é ter vocês ao nosso lado, celebrando esse momento tão especial das nossas vidas.</p>
+          <p>Para quem desejar nos presentear, preparamos algumas sugestões simbólicas para a nossa lua de mel. Fiquem à vontade para escolher uma delas ou contribuir com o valor que desejarem.</p>
+          <p>Cada gesto de carinho fará parte das lembranças que levaremos para sempre!</p>
+        </div>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" id="public-gifts-grid"></div>
@@ -545,7 +547,7 @@ tailwind.config = {
         <span class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">PIX · Transferência direta e sem taxas</span>
         <h3 class="font-editorial text-3xl font-semibold mt-1 mb-2">Chave PIX do Casal</h3>
         <p id="pix-selected-gift-banner" class="text-xs sm:text-sm text-olive-200 mb-5">
-          Selecione uma cota acima ou copie a chave diretamente abaixo:
+          Selecione um presente acima ou copie a chave diretamente abaixo:
         </p>
         <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-3.5 font-mono text-sm sm:text-base text-gold-200 mb-5 select-all break-all">
           (47) 99957-0275
@@ -635,17 +637,20 @@ const PIX_KEY = '47999570275';
 // ===== LINKS DE PAGAMENTO NO CARTÃO (Mercado Pago) =====
 // Cole entre as aspas o link de cada cota. Enquanto estiver vazio, o botão "Cartão" não aparece.
 const GIFTS_CATALOG = [
-  { emoji: '🍽️', title: 'Vale-louça', val: 300, desc: 'Um mês de louça lavada pelo noivo. A noiva agradece.', linkCartao: '' },
-  { emoji: '🍹', title: 'Drinks dos recém-casados', val: 350, desc: 'Um brinde a dois para comemorar o começo dessa nova fase.', linkCartao: '' },
-  { emoji: '📺', title: 'Paz no controle remoto', val: 400, desc: 'Um ano de streaming para acabar com a briga do “o que vamos assistir?”.', linkCartao: '' },
-  { emoji: '🍷', title: 'Jantar romântico especial', val: 450, desc: 'Uma noite gastronômica inesquecível a dois.', linkCartao: '' },
+  { emoji: '❤️', title: 'Presente de coração', val: null, desc: 'Contribua com o valor que desejar. Todo gesto de carinho será recebido com muita gratidão!', linkCartao: '' },
+  { emoji: '🍕', title: 'Primeira pizza de casados', val: 150, desc: 'Para aquela noite em que nenhum dos dois estiver com vontade de cozinhar.', linkCartao: '' },
+  { emoji: '🏖️', title: 'Um dia de praia em Punta Cana', val: 200, desc: 'Sol, mar azul, água de coco e os primeiros dias de uma vida inteira juntos.', linkCartao: '' },
+  { emoji: '🥐', title: 'Café da manhã a dois', val: 250, desc: 'Para começar o dia sem pressa, com uma vista linda e a melhor companhia.', linkCartao: '' },
+  { emoji: '🍽️', title: 'Vale-louça', val: 300, desc: 'Um mês de louça lavada pelo noivo. A noiva agradece!', linkCartao: '' },
+  { emoji: '🍹', title: 'Drinks dos recém-casados', val: 350, desc: 'Um brinde ao amor, à felicidade e ao início dessa nova aventura.', linkCartao: '' },
+  { emoji: '📺', title: 'Paz no controle remoto', val: 400, desc: 'Um ano de streaming para resolver a eterna dúvida de qual série assistir.', linkCartao: '' },
+  { emoji: '🍷', title: 'Jantar romântico especial', val: 450, desc: 'Uma noite especial para celebrar o amor e criar novas lembranças.', linkCartao: '' },
   { emoji: '🧘', title: 'Vale-paciência', val: 500, desc: 'Para a noiva aguentar as piadas do noivo pelos próximos 50 anos.', linkCartao: '' },
-  { emoji: '⛵', title: 'Passeio especial', val: 550, desc: 'Um passeio inesquecível para guardar na memória.', linkCartao: '' },
-  { emoji: '🧾', title: 'Ajuda com os boletos', val: 600, desc: 'Romântico? Não. Útil? Muito.', linkCartao: '' },
-  { emoji: '🏨', title: 'Uma diária de hotel', val: 650, desc: 'Custeie uma noite mágica da nossa lua de mel.', linkCartao: '' },
-  { emoji: '🛋️', title: 'Sofá novo para as brigas de casal', val: 800, desc: 'Porque toda boa discussão termina com os dois no mesmo sofá.', linkCartao: '' },
-  { emoji: '💍', title: 'Padrinho(a) de honra do PIX', val: 1000, desc: 'Quem escolher essa ganha moral eterna com os noivos.', linkCartao: '' },
-  { emoji: '🎁', title: 'Valor livre', val: null, desc: 'Contribua com o valor que o seu coração mandar — todo carinho é bem-vindo.', linkCartao: '' }
+  { emoji: '⛵', title: 'Passeio especial', val: 550, desc: 'Uma aventura pelas águas do Caribe para guardar na memória e no álbum de fotos.', linkCartao: '' },
+  { emoji: '🧾', title: 'Ajuda com os boletos', val: 600, desc: 'Porque o amor é lindo, mas os boletos também chegam depois da lua de mel!', linkCartao: '' },
+  { emoji: '🏨', title: 'Uma diária de hotel', val: 650, desc: 'Uma noite especial no paraíso, celebrando os primeiros dias de casados.', linkCartao: '' },
+  { emoji: '🛋️', title: 'Sofá para as maratonas de séries', val: 800, desc: 'Para os nossos momentos de preguiça, com pipoca, cobertor e aquela promessa de assistir só mais um episódio.', linkCartao: '' },
+  { emoji: '💍', title: 'Padrinho(a) de honra do PIX', val: 1000, desc: 'Esse presente merece um abraço apertado e um lugar especial no coração dos noivos!', linkCartao: '' }
 ];
 function showToast(msg) {
   const el = document.getElementById('app-toast');
@@ -747,12 +752,12 @@ function renderPublicGifts() {
   const grid = document.getElementById('public-gifts-grid');
   if (!grid) return;
   grid.innerHTML = GIFTS_CATALOG.map((g, idx) => {
-    const valor = g.val ? formatBRL(g.val) : 'Você escolhe';
+    const valor = g.val ? formatBRL(g.val) : 'Valor livre';
     const btnCartao = g.linkCartao
       ? `<a href="${escHtml(g.linkCartao)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-olive-800 hover:bg-olive-950 text-white font-semibold text-xs transition text-center">💳 Cartão</a>`
       : '';
     return `
-    <div class="bg-white rounded-3xl p-6 border ${g.val ? 'border-cream-border' : 'border-gold-400 border-dashed'} hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between text-center">
+    <div class="${g.val ? 'bg-white border-cream-border' : 'bg-cream-light border-gold-400 ring-1 ring-gold-400/30 lg:col-span-2'} rounded-3xl p-6 border hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between text-center">
       <div>
         <div class="text-4xl mb-3">${g.emoji}</div>
         <h4 class="font-editorial text-2xl font-semibold text-olive-900 mb-1">${escHtml(g.title)}</h4>
@@ -772,10 +777,10 @@ function renderPublicGifts() {
 window.selectGiftQuota = function(idx) {
   const g = GIFTS_CATALOG[idx];
   if (!g) return;
-  const rotulo = g.val ? `${g.title} (${formatBRL(g.val)})` : 'Valor livre';
+  const rotulo = `${g.title} (${g.val ? formatBRL(g.val) : 'valor livre'})`;
   const banner = document.getElementById('pix-selected-gift-banner');
   if (banner) {
-    banner.innerHTML = `🎁 Cota selecionada: <strong class="text-gold-300">${escHtml(rotulo)}</strong> — Copie a chave PIX abaixo:`;
+    banner.innerHTML = `🎁 Presente selecionado: <strong class="text-gold-300">${escHtml(rotulo)}</strong> — Copie a chave PIX abaixo:`;
   }
   copyPixKey(g.val ? `Chave PIX copiada para presentear "${g.title}" (${formatBRL(g.val)})!` : 'Chave PIX copiada! Envie o valor que preferir.');
   document.getElementById('pix-selected-gift-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });

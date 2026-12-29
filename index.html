@@ -97,7 +97,7 @@
 
   section[id] { scroll-margin-top: 1rem; }
   @media (min-width:1024px){ section[id] { scroll-margin-top: 4.5rem; } }
-  .js .reveal { opacity: 0; }
+  .js .reveal:not(.visible) { opacity: 0; }
   html:not(.js) .reveal { opacity: 1; transform: none; }
   :focus-visible { outline: 3px solid #8A6227; outline-offset: 2px; }
   .bg-olive-900 :focus-visible, #bottom-nav :focus-visible { outline-color: #CFA45C; }
@@ -160,7 +160,7 @@
 
       <div class="animate-fade-up">
         <div class="relative mx-auto max-w-sm sm:max-w-md lg:max-w-none rounded-t-[999px] rounded-b-3xl overflow-hidden border-[6px] border-white shadow-xl">
-          <img src="assets/img/chiesetta.webp" alt="Chiesetta Alpina em Jaraguá do Sul, onde aconteceu o pedido" width="953" height="960" fetchpriority="high" class="w-full h-52 sm:h-auto object-cover object-top max-w-full">
+          <img src="assets/img/chiesetta.webp" alt="Chiesetta Alpina em Jaraguá do Sul, onde aconteceu o pedido" width="953" height="960" fetchpriority="high" class="w-full h-64 sm:h-auto object-cover object-[50%_65%] max-w-full">
         </div>
       </div>
 

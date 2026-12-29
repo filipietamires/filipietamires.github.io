@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Filipi &amp; Tamires · 13 de Março de 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,6 @@
   .animate-fade-up { animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
   .reveal {
-    opacity: 0;
     transform: translateY(28px);
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -77,25 +76,46 @@
     -webkit-text-fill-color: transparent;
     animation: shimmer 6s linear infinite;
   }
+
+  section[id] { scroll-margin-top: 1rem; }
+  @media (min-width:1024px){ section[id] { scroll-margin-top: 4.5rem; } }
+  .js .reveal { opacity: 0; }
+  html:not(.js) .reveal { opacity: 1; transform: none; }
+  :focus-visible { outline: 3px solid #8A6227; outline-offset: 2px; }
+  .bg-olive-900 :focus-visible, #bottom-nav :focus-visible { outline-color: #CFA45C; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:44px; }
+  .campo { width:100%; padding:.75rem 1rem; min-height:48px; border-radius:.75rem; border:1px solid #A88A70; background:#FDFAF4; font-size:1rem; color:#2E241C; }
+  dialog { border:0; padding:0; border-radius:1.5rem; width:min(92vw,28rem); max-height:88vh; overflow:auto; background:#FDFAF4; color:#2E241C; box-shadow:0 25px 60px rgba(0,0,0,.35); }
+  dialog::backdrop { background:rgba(31,24,19,.7); }
+  #lightbox { width:min(94vw,56rem); background:#1F1813; color:#fff; }
+  details > summary { list-style:none; cursor:pointer; }
+  details > summary::-webkit-details-marker { display:none; }
+  details[open] .faq-mais { transform:rotate(45deg); }
+  #bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+  #bottom-nav [aria-current="true"] { color:#8A6227; background:#F7EEDC; }
+  @media (max-width:1023px){
+    body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+    #app-toast { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+    body.teclado { padding-bottom:0; } body.teclado #bottom-nav { display:none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .js .reveal { opacity:1; transform:none; }
+    #petals-canvas { display:none; }
+  }
 </style>
 <link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="bg-cream-light text-olive-900 selection:bg-olive-600 selection:text-white">
 
 
-<header class="fixed top-0 left-0 right-0 z-50 glass-dark text-white border-b border-white/10">
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 font-cinzel font-semibold text-[11px]">F&amp;T</span>
-      <span class="text-xs tracking-wider uppercase text-olive-200">13 · Mar · 2027 · Joinville</span>
-    </div>
-  </div>
-</header>
+<a href="#conteudo" class="sr-only focus:not-sr-only">Ir para o conteúdo</a>
+<div id="view-site">
 
-<div id="view-site" class="pt-12">
-
-  <nav id="public-nav" class="sticky top-12 z-40 transition-all duration-300 glass-light">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+  <nav id="public-nav" aria-label="Principal" class="lg:sticky lg:top-0 z-40 transition-all duration-300 glass-light">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 lg:h-16 flex items-center justify-center lg:justify-between">
       <button onclick="scrollToSection('hero-sec')" class="font-cinzel text-lg sm:text-xl font-medium text-olive-900 tracking-wide">
         Filipi <span class="text-gold-500">&amp;</span> Tamires
       </button>
@@ -107,7 +127,7 @@
         <button onclick="scrollToSection('presentes-sec')" class="hover:text-gold-600 transition">Lista de Presentes</button>
         <button onclick="scrollToSection('faq-sec')" class="hover:text-gold-600 transition">Dúvidas</button>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="hidden lg:flex items-center gap-2">
         <button onclick="scrollToSection('rsvp-sec')" class="px-4 py-2 rounded-full bg-olive-700 hover:bg-olive-900 text-white text-xs sm:text-sm font-semibold tracking-wide transition shadow-sm">
           Confirmar Presença
         </button>
@@ -115,20 +135,21 @@
     </div>
   </nav>
 
+  <main id="conteudo">
   <section id="hero-sec" class="relative overflow-hidden bg-cream-light">
     <canvas id="petals-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-14 lg:py-16 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
       <div class="animate-fade-up">
         <div class="relative mx-auto max-w-sm sm:max-w-md lg:max-w-none rounded-t-[999px] rounded-b-3xl overflow-hidden border-[6px] border-white shadow-xl">
-          <img src="assets/img/chiesetta.webp" alt="Chiesetta Alpina em Jaraguá do Sul, onde aconteceu o pedido" class="w-full h-auto object-cover max-w-full">
+          <img src="assets/img/chiesetta.webp" alt="Chiesetta Alpina em Jaraguá do Sul, onde aconteceu o pedido" width="953" height="960" fetchpriority="high" class="w-full h-52 sm:h-auto object-cover object-top max-w-full">
         </div>
       </div>
 
       <div class="text-center">
         <div class="mb-5 animate-fade-up">
           <p class="font-editorial italic text-lg sm:text-xl text-olive-700">“Fazei tudo o que Ele vos disser.”</p>
-          <p class="text-[11px] uppercase tracking-[0.25em] text-gold-600 mt-1">João 2,5</p>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-gold-700 mt-1">João 2,5</p>
         </div>
 
         <h1 class="font-cinzel text-5xl sm:text-6xl xl:text-7xl font-medium tracking-wide leading-tight text-olive-900 animate-fade-up">
@@ -140,15 +161,20 @@
           Com a bênção de Deus e de Nossa Senhora, convidamos você para a nossa cerimônia de casamento.
         </p>
 
-        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm uppercase tracking-[0.2em] text-gold-700 font-semibold mb-8 animate-fade-up">
-          <span>Sábado · 13 de Março de 2027</span>
-          <span class="hidden sm:inline">•</span>
-          <span>Igreja: chegada às 18h · Padrinhos às 18h10 · Noiva às 18h30</span>
-          <span>•</span>
-          <span>Recepção 19h30</span>
+        <div class="mb-6 animate-fade-up">
+          <p class="font-editorial text-2xl sm:text-3xl font-semibold text-olive-900">Sábado · 13 de março de 2027</p>
+          <p class="text-sm uppercase tracking-[0.2em] text-gold-700 font-semibold mt-1">Joinville · SC</p>
+          <p class="text-sm text-olive-700 mt-3">Chegada às 18h · Entrada da noiva às 18h30<br>Recepção às 19h30</p>
         </div>
 
-        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto mb-8">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mb-7">
+          <button type="button" onclick="scrollToSection('rsvp-sec')" class="btn px-7 py-3 rounded-full bg-gold-700 hover:bg-olive-900 text-white font-semibold text-base shadow-md">Confirmar presença</button>
+          <button type="button" onclick="scrollToSection('presentes-sec')" class="btn px-5 py-3 rounded-full bg-white text-olive-900 border border-cream-border text-sm font-medium">Lista de presentes</button>
+          <button type="button" onclick="downloadICS()" class="btn px-5 py-3 rounded-full text-olive-800 border border-cream-border text-sm font-medium">Salvar na agenda</button>
+        </div>
+
+        <div id="cd-fim" class="hidden font-editorial text-2xl sm:text-3xl text-olive-900 max-w-md mx-auto">É tempo de celebrar! Com a bênção de Deus, começa a nossa família.</div>
+        <div id="cd-grid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
           <div class="bg-white rounded-2xl p-3 sm:p-4 border border-cream-border shadow-sm">
             <span id="cd-days" class="block font-editorial text-3xl sm:text-4xl font-bold text-olive-900">150</span>
             <span class="text-[10px] sm:text-xs uppercase tracking-widest text-olive-600 mt-1 block">Dias</span>
@@ -167,92 +193,59 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-3">
-          <button onclick="scrollToSection('rsvp-sec')" class="px-6 py-3 rounded-full bg-gold-500 hover:bg-gold-600 text-white font-semibold text-sm tracking-wide transition transform hover:-translate-y-0.5 animate-glow">
-            Confirmar Presença
-          </button>
-          <button onclick="scrollToSection('presentes-sec')" class="px-6 py-3 rounded-full bg-white hover:bg-olive-50 text-olive-900 border border-cream-border font-medium text-sm tracking-wide transition">
-            🎁 Lista de Presentes
-          </button>
-          <button onclick="downloadICS()" class="px-5 py-3 rounded-full bg-transparent hover:bg-white text-olive-700 border border-cream-border text-xs sm:text-sm font-medium transition">
-            📅 Salvar na Agenda
-          </button>
         </div>
-      </div>
     </div>
   </section>
 
   <section id="historia-sec" class="py-14 sm:py-20 bg-cream">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600 block mb-2">Nossa Caminhada</span>
+    <div class="max-w-2xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10 reveal">
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-700 block mb-2">Nossa História</span>
         <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-olive-900 mb-4">Uma história escrita a dois</h2>
-        <p class="text-olive-700 text-sm sm:text-base leading-relaxed">
-          Cada conversa, viagem e plano compartilhado nos trouxe até aqui. Relembre os capítulos que marcaram a nossa jornada até o altar.
-        </p>
+        <p class="text-olive-700 text-base leading-relaxed">Cada conversa, viagem e plano compartilhado nos trouxe até aqui.</p>
       </div>
+      <ol class="border-l border-gold-400 ml-2">
+        <li class="relative pl-8 pb-10 last:pb-0 reveal">
+          <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-gold-500 ring-4 ring-cream" aria-hidden="true"></span>
+          <p class="text-sm font-semibold tracking-widest text-gold-700">05/10/2025</p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-olive-900 mt-1">Início do relacionamento</h3>
+          <p class="text-base text-olive-700 leading-relaxed mt-1">Entre conversas, viagens e planos, nasceu a certeza de caminharmos juntos.</p><button type="button" onclick="abrirFoto(0)" class="block w-full mt-4 rounded-2xl overflow-hidden" aria-label="Ampliar foto: Filipi e Tamires"><img src="assets/img/casal.webp" alt="Filipi e Tamires" width="1000" height="769" loading="lazy" decoding="async" class="w-full h-auto"></button>
+        </li>
+        <li class="relative pl-8 pb-10 last:pb-0 reveal">
+          <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-gold-500 ring-4 ring-cream" aria-hidden="true"></span>
+          <p class="text-sm font-semibold tracking-widest text-gold-700">18/04/2026</p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-olive-900 mt-1">O pedido de casamento</h3>
+          <p class="text-base text-olive-700 leading-relaxed mt-1">Na Chiesetta Alpina, em Jaraguá do Sul/SC, veio o pedido que transformou nossos sonhos em uma data para sempre.</p><button type="button" onclick="abrirFoto(1)" class="block w-full mt-4 rounded-2xl overflow-hidden" aria-label="Ampliar foto: Filipi beija o rosto de Tamires ao ar livre"><img src="assets/img/pedido.webp" alt="Filipi beija o rosto de Tamires ao ar livre" width="1000" height="769" loading="lazy" decoding="async" class="w-full h-auto"></button>
+        </li>
+        <li class="relative pl-8 pb-10 last:pb-0 reveal">
+          <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-gold-500 ring-4 ring-cream" aria-hidden="true"></span>
+          <p class="text-sm font-semibold tracking-widest text-gold-700">13/03/2027</p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-olive-900 mt-1">O matrimônio</h3>
+          <p class="text-base text-olive-700 leading-relaxed mt-1">Celebração do matrimônio diante de Deus, familiares e amigos.</p>
+        </li>
+        <li class="relative pl-8 pb-10 last:pb-0 reveal">
+          <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-gold-500 ring-4 ring-cream" aria-hidden="true"></span>
+          <p class="text-sm font-semibold tracking-widest text-gold-700">Março de 2027</p>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-olive-900 mt-1">Lua de mel</h3>
+          <p class="text-base text-olive-700 leading-relaxed mt-1">Punta Cana, República Dominicana.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-6 relative reveal">
-          <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white">
-            <img id="story-main-img" src="assets/img/casal.webp" alt="Filipi e Tamires" class="w-full h-80 sm:h-96 object-cover transition-all duration-700 max-w-full">
-            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-olive-950/90 via-olive-950/40 to-transparent p-6 text-white">
-              <span id="story-badge" class="text-[11px] uppercase tracking-widest text-gold-400 font-semibold">Capítulo I · Os Primeiros Passos</span>
-              <p id="story-caption" class="font-editorial italic text-xl mt-1">Entre conversas, viagens e planos, nasceu a certeza de caminharmos juntos.</p>
-            </div>
-          </div>
-
-          <div class="hidden sm:flex items-center gap-4 -mt-10 ml-auto mr-4 relative z-10 max-w-xs bg-white p-3.5 rounded-2xl shadow-lg border border-cream-border animate-float">
-            <img src="assets/img/aliancas.jpg" alt="Alianças Filipi e Tamires" class="w-16 h-16 rounded-xl object-cover flex-shrink-0 max-w-full h-auto">
-            <div>
-              <p class="font-editorial font-bold text-olive-900 text-base leading-tight">13 de Março de 2027</p>
-              <p class="text-xs text-olive-600 mt-0.5">Alianças prontas para o nosso grande dia em Joinville</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 space-y-4 reveal reveal-delay-1">
-          <div onclick="selectStoryChapter(0)" id="story-card-0" class="cursor-pointer p-6 rounded-2xl bg-white border-2 border-gold-500 shadow-md transition-all">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase tracking-widest text-olive-600">01 · Os Primeiros Passos</span>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-olive-100 text-olive-700 font-medium">Joinville &amp; Viagens</span>
-            </div>
-            <h3 class="font-editorial text-2xl font-semibold text-olive-900 mb-1">Encontros que viraram destino</h3>
-            <p class="text-sm text-olive-700 leading-relaxed">
-              Entre risadas, cafés e a rotina dividida, descobrimos que cada plano fazia muito mais sentido quando sonhado em conjunto.
-            </p>
-          </div>
-
-          <div onclick="selectStoryChapter(1)" id="story-card-1" class="cursor-pointer p-6 rounded-2xl bg-white border-2 border-cream-border hover:border-gold-400 transition-all shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase tracking-widest text-gold-600">02 · O Pedido Inesquecível</span>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-gold-100 text-gold-700 font-medium">Jaraguá do Sul · SC</span>
-            </div>
-            <h3 class="font-editorial text-2xl font-semibold text-olive-900 mb-1">A promessa diante da Chiesetta Alpina</h3>
-            <p class="text-sm text-olive-700 leading-relaxed">
-              No alto de Jaraguá do Sul, diante da Chiesetta Alpina, veio o pedido oficial que transformou nossos sonhos em uma data para sempre.
-            </p>
-          </div>
-
-          <div onclick="selectStoryChapter(2)" id="story-card-2" class="cursor-pointer p-6 rounded-2xl bg-white border-2 border-cream-border hover:border-gold-400 transition-all shadow-sm">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold uppercase tracking-widest text-olive-600">03 · O Grande Dia &amp; Lua de Mel</span>
-              <span class="text-xs px-2.5 py-0.5 rounded-full bg-olive-100 text-olive-700 font-medium">13/03/2027 · Joinville</span>
-            </div>
-            <h3 class="font-editorial text-2xl font-semibold text-olive-900 mb-1">Do altar para a vida a dois</h3>
-            <p class="text-sm text-olive-700 leading-relaxed">
-              Convidamos vocês a chegar às 18h à Comunidade Jesus Misericordioso. Os padrinhos entram às 18h10 e a noiva às 18h30 em ponto. Depois, celebramos na Guess Casa de Festas e partimos para a nossa lua de mel!
-            </p>
-          </div>
-        </div>
-      </div>
+  <section id="bencaos-sec" class="py-14 sm:py-20 bg-cream-light">
+    <div class="max-w-xl mx-auto px-6 text-center reveal">
+      <div class="flex justify-center text-gold-600 mb-3"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg></div>
+      <h2 class="font-editorial text-4xl font-semibold text-olive-900 mb-4">Sob as bênçãos de Deus</h2>
+      <p class="font-editorial text-xl sm:text-2xl text-olive-700 leading-relaxed mb-4">Foi Deus quem conduziu nossos caminhos até aqui. Agora, diante Dele, de nossas famílias e daqueles que amamos, escolhemos caminhar juntos por toda a vida.</p>
+      <p class="font-editorial text-xl sm:text-2xl text-olive-700 leading-relaxed">Contamos com suas orações para que nosso lar seja sempre um lugar de fé, amor e união.</p>
     </div>
   </section>
 
   <section id="programacao-sec" class="py-14 sm:py-20 bg-cream-light">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600 block mb-2">Roteiro da Celebração</span>
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-700 block mb-2">Roteiro da Celebração</span>
         <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-olive-900 mb-4">Programação do Grande Dia</h2>
         <p class="text-olive-700 text-sm sm:text-base">
           Preparamos cada detalhe do sábado, 13 de março de 2027, para viver momentos inesquecíveis ao seu lado.
@@ -262,22 +255,22 @@
       <div class="grid md:grid-cols-3 gap-6">
         <div class="reveal bg-white rounded-3xl p-8 border border-cream-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
           <div>
-            <div class="w-14 h-14 rounded-2xl bg-olive-100 text-olive-700 flex items-center justify-center text-2xl mb-6">⛪</div>
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-600 bg-gold-100 px-3 py-1 rounded-full mb-3">Chegada às 18h · Padrinhos às 18h10 · Noiva às 18h30 em ponto</span>
+            <div class="w-14 h-14 rounded-2xl bg-olive-100 text-olive-700 flex items-center justify-center mb-6"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8h10"/></svg></div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-700 bg-gold-100 px-3 py-1 rounded-full mb-3">Chegada às 18h · Padrinhos às 18h10 · Noiva às 18h30 em ponto</span>
             <h3 class="font-editorial text-3xl font-semibold text-olive-900 mb-2">Cerimônia Religiosa</h3>
             <p class="text-sm text-olive-700 leading-relaxed mb-4">
               Momento sagrado de bênção e troca de votos na Comunidade Jesus Misericordioso, conduzido pelo Pe. Odair.
             </p>
           </div>
           <div class="pt-4 border-t border-cream-border text-xs text-olive-600 space-y-1">
-            <p class="font-semibold text-olive-900">📍 Comunidade Jesus Misericordioso</p>
+            <p class="font-semibold text-olive-900">Comunidade Jesus Misericordioso</p>
             <p>Rua das Violetas, 330 — Boa Vista</p>
           </div>
         </div>
 
         <div class="reveal reveal-delay-1 bg-olive-900 text-white rounded-3xl p-8 border border-olive-700 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
           <div>
-            <div class="w-14 h-14 rounded-2xl bg-gold-500/20 border border-gold-400/40 text-gold-400 flex items-center justify-center text-2xl mb-6">🥂</div>
+            <div class="w-14 h-14 rounded-2xl bg-gold-500/20 border border-gold-400/40 text-gold-400 flex items-center justify-center mb-6"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 6a4 4 0 01-8 0zM12 13v7M8 21h8"/></svg></div>
             <span class="inline-block text-xs font-bold uppercase tracking-widest text-olive-950 bg-gold-400 px-3 py-1 rounded-full mb-3">A partir das 19h30</span>
             <h3 class="font-editorial text-3xl font-semibold text-white mb-2">Recepção &amp; Jantar</h3>
             <p class="text-sm text-olive-200 leading-relaxed mb-4">
@@ -285,22 +278,22 @@
             </p>
           </div>
           <div class="pt-4 border-t border-white/10 text-xs text-olive-200 space-y-1">
-            <p class="font-semibold text-gold-400">📍 Guess Casa de Festas</p>
+            <p class="font-semibold text-gold-400">Guess Casa de Festas</p>
             <p>Rua Nossa Senhora de Fátima, 15 — Vila Cubatão</p>
           </div>
         </div>
 
         <div class="reveal reveal-delay-2 bg-white rounded-3xl p-8 border border-cream-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
           <div>
-            <div class="w-14 h-14 rounded-2xl bg-olive-100 text-olive-700 flex items-center justify-center text-2xl mb-6">🎶</div>
-            <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-600 bg-gold-100 px-3 py-1 rounded-full mb-3">Depois do jantar</span>
+            <div class="w-14 h-14 rounded-2xl bg-olive-100 text-olive-700 flex items-center justify-center mb-6"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-700 bg-gold-100 px-3 py-1 rounded-full mb-3">Depois do jantar</span>
             <h3 class="font-editorial text-3xl font-semibold text-olive-900 mb-2">Festa &amp; Música</h3>
             <p class="text-sm text-olive-700 leading-relaxed mb-4">
               DJ, iluminação cênica, chopp gelado, destilados e pista aberta para celebrarmos juntos!
             </p>
           </div>
           <div class="pt-4 border-t border-cream-border text-xs text-olive-600 space-y-1">
-            <p class="font-semibold text-olive-900">✨ Estrutura Completa</p>
+            <p class="font-semibold text-olive-900">Estrutura Completa</p>
             <p>Estacionamento próprio · Cobertura Piegat Films</p>
           </div>
         </div>
@@ -311,18 +304,18 @@
   <section id="traje-sec" class="py-14 sm:py-20 bg-cream">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600 block mb-2">Dress Code</span>
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-700 block mb-2">Dress Code</span>
         <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-olive-900 mb-3">Traje · Social Completo</h2>
       </div>
       <div class="grid md:grid-cols-2 gap-6">
         <div class="reveal bg-white rounded-3xl p-6 sm:p-8 border border-cream-border shadow-sm text-center">
           <img src="assets/img/traje-eles.webp" alt="Ilustração de homens de terno, gravata e sapato social" class="w-full max-w-sm mx-auto h-auto mb-5">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-600 block mb-2">Para eles</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-700 block mb-2">Para eles</span>
           <p class="font-editorial text-2xl text-olive-900">Terno, gravata e sapato social.</p>
         </div>
         <div class="reveal reveal-delay-1 bg-white rounded-3xl p-6 sm:p-8 border border-cream-border shadow-sm text-center">
           <img src="assets/img/traje-elas.webp" alt="Ilustração de mulheres com vestidos longos coloridos" class="w-full max-w-sm mx-auto h-auto mb-5">
-          <span class="text-xs font-bold uppercase tracking-widest text-gold-600 block mb-2">Para elas</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-700 block mb-2">Para elas</span>
           <p class="font-editorial text-2xl text-olive-900 mb-2">Vestido longo na cor de sua preferência.</p>
           <p class="text-sm text-olive-700">Evitar tons claros (off-white, gelo, champanhe, marfim, creme e similares).</p>
           <p class="text-sm font-semibold text-olive-900 mt-2">Vamos deixar o branco para a noiva! 🤍</p>
@@ -334,156 +327,94 @@
   <section id="mapa-sec" class="py-14 sm:py-20 bg-cream-light">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600 block mb-2">Localização &amp; Rotas</span>
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-700 block mb-2">Localização &amp; Rotas</span>
         <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-olive-900 mb-3">Como Chegar</h2>
         <p class="text-olive-700 text-sm sm:text-base">
           A cerimônia será no bairro Boa Vista e a recepção na Vila Cubatão, próximo ao Aeroporto, ambos em Joinville.
         </p>
       </div>
 
-      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-border shadow-sm reveal">
-        <div class="flex flex-wrap gap-2 justify-center mb-8">
-          <button id="loc-btn-igreja" onclick="selectVenueTab('igreja')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition bg-olive-800 text-white">
-            ⛪ 1. Igreja · Chegada às 18h
-          </button>
-          <button id="loc-btn-festa" onclick="selectVenueTab('festa')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition bg-cream text-olive-800 hover:bg-olive-100">
-            🎉 2. Recepção · Guess Casa de Festas (19h30)
-          </button>
-        </div>
-
-        <div id="venue-card-igreja" class="grid md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-7 space-y-3">
-            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Cerimônia Religiosa · Chegada às 18h</span>
-            <h3 class="font-editorial text-3xl font-semibold text-olive-900">Comunidade Jesus Misericordioso</h3>
-            <p class="text-sm text-olive-700">
-              📍 <strong>Endereço:</strong> Rua das Violetas, 330 — Bairro Boa Vista, Joinville — SC, 89205-620.
-            </p>
-            <p class="text-xs text-olive-600">
-              💡 Cheguem às 18h para se acomodar. A entrada dos padrinhos começa às 18h10 e a da noiva será às 18h30 em ponto, conforme a orientação da igreja.
-            </p>
-            <div class="flex flex-wrap gap-3 pt-2">
-              <a href="https://maps.google.com/?q=Comunidade+Jesus+Misericordioso,+Rua+das+Violetas+330,+Boa+Vista,+Joinville+SC" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-olive-800 hover:bg-olive-950 text-white text-xs font-semibold transition inline-flex items-center gap-2">
-                📍 Abrir no Google Maps
-              </a>
-              <a href="https://waze.com/ul?q=Rua+das+Violetas+330+Boa+Vista+Joinville+SC&navigate=yes" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-cream hover:bg-olive-100 text-olive-900 border border-cream-border text-xs font-semibold transition inline-flex items-center gap-2">
-                🚗 Navegar com Waze
-              </a>
-            </div>
+      <div class="grid md:grid-cols-2 gap-6 reveal">
+        <article class="bg-white rounded-3xl p-6 border border-cream-border shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-700">Cerimônia religiosa · chegada às 18h</span>
+          <h3 class="font-editorial text-3xl font-semibold text-olive-900 mt-1">Comunidade Jesus Misericordioso</h3>
+          <p class="text-base text-olive-700 mt-2">Rua das Violetas, 330 — Boa Vista, Joinville — SC, 89205-620</p>
+          <p class="text-sm text-olive-600 mt-2">Os padrinhos entram às 18h10 e a noiva às 18h30 em ponto.</p>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <a href="https://maps.google.com/?q=Comunidade+Jesus+Misericordioso,+Rua+das+Violetas+330,+Boa+Vista,+Joinville+SC" target="_blank" rel="noopener noreferrer" class="btn px-3 py-2 rounded-xl text-sm font-semibold bg-olive-800 text-white">Google Maps</a>
+            <a href="https://waze.com/ul?q=Rua+das+Violetas+330+Boa+Vista+Joinville+SC&navigate=yes" target="_blank" rel="noopener noreferrer" class="btn px-3 py-2 rounded-xl text-sm font-semibold bg-cream text-olive-900 border border-cream-border">Waze</a>
+            <a href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff[formatted_address]=Comunidade+Jesus+Misericordioso%2C+Rua+das+Violetas%2C+330%2C+Boa+Vista%2C+Joinville+-+SC%2C+89205-620" target="_blank" rel="noopener noreferrer" class="btn px-3 py-2 rounded-xl text-sm font-semibold bg-cream text-olive-900 border border-cream-border">Pedir Uber</a>
+            <button type="button" onclick="copiar('Comunidade Jesus Misericordioso, Rua das Violetas, 330, Boa Vista, Joinville - SC, 89205-620', 'Endereço copiado.')" class="btn px-3 py-2 rounded-xl text-sm font-semibold bg-cream text-olive-900 border border-cream-border">Copiar endereço</button>
           </div>
-          <div class="md:col-span-5 bg-olive-50 rounded-2xl p-6 border border-olive-200 text-center">
-            <div class="text-4xl mb-2">⛪</div>
-            <p class="font-editorial text-xl font-semibold text-olive-900">Rota Cerimônia → Festa</p>
-            <p class="text-xs text-olive-600 mt-1 mb-4">Logo após a cerimônia, seguimos para a Guess Casa de Festas.</p>
-            <button onclick="selectVenueTab('festa')" class="text-xs font-semibold text-gold-700 underline hover:text-olive-900">
-              Ver endereço da Recepção →
-            </button>
+        </article>
+        <article class="bg-white rounded-3xl p-6 border border-cream-border shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-700">Recepção e festa · 19h30</span>
+          <h3 class="font-editorial text-3xl font-semibold text-olive-900 mt-1">Guess Casa de Festas</h3>
+          <p class="text-base text-olive-700 mt-2">Rua Nossa Senhora de Fátima, 15 — Vila Cubatão, Joinville — SC, 89226-810</p>
+          <p class="text-sm text-olive-600 mt-2">Estacionamento próprio no local. Se for brindar conosco, vá de Uber.</p>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <a href="https://maps.google.com/?q=GUESS+Casa+de+Festas,+Rua+Nossa+Senhora+de+Fatima+15,+Vila+Cubatao,+Joinville+SC" target="_blank" rel="noopener noreferrer" class="btn px-3 py-2 rounded-xl text-sm font-semibold bg-olive-800 text-white">Google Maps</a>
+            <a href="https://waze.com/ul?q=Rua+Nossa+Senhora+de+Fatima+15+Vila+Cubatao+Joinville+SC&navigate=yes" target="_blank" rel="noopener noreferrer" class="btn px-3 py-2 rounded-xl text-sm font-semibold bg-cream text-olive-900 border border-cream-border">Waze</a>
+            <a href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff[formatted_address]=Guess+Casa+de+Festas%2C+Rua+Nossa+Senhora+de+F%C3%A1tima%2C+15%2C+Vila+Cubat%C3%A3o%2C+Joinville+-+SC%2C+89226-810" target="_blank" rel="noopener noreferrer" class="btn px-3 py-2 rounded-xl text-sm font-semibold bg-cream text-olive-900 border border-cream-border">Pedir Uber</a>
+            <button type="button" onclick="copiar('Guess Casa de Festas, Rua Nossa Senhora de Fátima, 15, Vila Cubatão, Joinville - SC, 89226-810', 'Endereço copiado.')" class="btn px-3 py-2 rounded-xl text-sm font-semibold bg-cream text-olive-900 border border-cream-border">Copiar endereço</button>
           </div>
-        </div>
-
-        <div id="venue-card-festa" class="hidden grid md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-7 space-y-3">
-            <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Recepção &amp; Festa · 19h30</span>
-            <h3 class="font-editorial text-3xl font-semibold text-olive-900">Guess Casa de Festas</h3>
-            <p class="text-sm text-olive-700">
-              📍 <strong>Endereço:</strong> Rua Nossa Senhora de Fátima, 15 — Vila Cubatão, Joinville — SC, 89226-810.
-            </p>
-            <p class="text-xs text-olive-600">
-              🅿️ Estacionamento próprio no local. Se for brindar conosco, vá de Uber para curtir sem preocupações!
-            </p>
-            <div class="flex flex-wrap gap-3 pt-2">
-              <a href="https://maps.google.com/?q=GUESS+Casa+de+Festas,+Rua+Nossa+Senhora+de+Fatima+15,+Vila+Cubatao,+Joinville+SC" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-olive-800 hover:bg-olive-950 text-white text-xs font-semibold transition inline-flex items-center gap-2">
-                📍 Abrir no Google Maps
-              </a>
-              <a href="https://waze.com/ul?q=Rua+Nossa+Senhora+de+Fatima+15+Vila+Cubatao+Joinville+SC&navigate=yes" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-cream hover:bg-olive-100 text-olive-900 border border-cream-border text-xs font-semibold transition inline-flex items-center gap-2">
-                🚗 Navegar com Waze
-              </a>
-              <a href="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=Rua+Nossa+Senhora+de+Fatima+15+Vila+Cubatao+Joinville+SC" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-olive-950 text-xs font-semibold transition inline-flex items-center gap-2">
-                🚕 Chamar Uber
-              </a>
-            </div>
-          </div>
-          <div class="md:col-span-5 bg-olive-900 text-white rounded-2xl p-6 text-center">
-            <div class="text-4xl mb-2">🥂</div>
-            <p class="font-editorial text-xl font-semibold text-gold-300">Recepção &amp; Festa</p>
-            <p class="text-xs text-olive-200 mt-1">Buffet completo, DJ, iluminação e estrutura climatizada.</p>
-          </div>
-        </div>
+        </article>
       </div>
+      <div class="text-center mt-6"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Comunidade+Jesus+Misericordioso%2C+Rua+das+Violetas%2C+330%2C+Boa+Vista%2C+Joinville+-+SC%2C+89205-620&amp;destination=Guess+Casa+de+Festas%2C+Rua+Nossa+Senhora+de+F%C3%A1tima%2C+15%2C+Vila+Cubat%C3%A3o%2C+Joinville+-+SC%2C+89226-810&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" class="btn px-6 py-3 rounded-full bg-gold-700 text-white text-sm font-semibold">Traçar rota da igreja até a recepção</a></div>
     </div>
   </section>
 
   <section id="rsvp-sec" class="py-14 sm:py-20 bg-olive-900 text-white relative overflow-hidden">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="text-center mb-10 sm:mb-12 reveal">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8 reveal">
         <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-400 block mb-2">Confirmação de Presença</span>
         <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-white mb-3">Você vem celebrar conosco?</h2>
-        <p class="text-olive-200 text-sm sm:text-base">
-          Confirme sua presença até <strong>31 de janeiro de 2027</strong>. Ao enviar, sua confirmação chega direto para nós.
-        </p>
+        <p class="text-olive-200 text-base">Confirme até <strong>31 de janeiro de 2027</strong>. A resposta é enviada por você, pelo WhatsApp.</p>
       </div>
-
-      <div class="bg-white text-olive-900 rounded-3xl p-6 sm:p-10 shadow-2xl reveal">
-        <form id="public-rsvp-form" onsubmit="handlePublicRSVP(event)" class="space-y-5">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-olive-700 mb-1.5">Seu nome completo *</label>
-              <input id="rsvp-name" type="text" required placeholder="Digite seu nome completo" class="w-full px-4 py-3 rounded-xl border border-cream-border bg-cream-light text-sm focus:outline-none focus:border-olive-600">
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-olive-700 mb-1.5">Você poderá comparecer? *</label>
-              <select id="rsvp-status" required onchange="toggleRSVPAttendance()" class="w-full px-4 py-3 rounded-xl border border-cream-border bg-cream-light text-sm focus:outline-none focus:border-olive-600">
-                <option value="" disabled selected>Selecione…</option>
-                <option value="Sim">✅ Sim, estarei lá!</option>
-                <option value="Não">❌ Infelizmente não poderei ir</option>
-              </select>
-            </div>
-          </div>
-
+      <div class="bg-white text-olive-900 rounded-3xl p-5 sm:p-10 shadow-2xl">
+        <form id="public-rsvp-form" onsubmit="handlePublicRSVP(event)" class="space-y-5" novalidate>
+          <div><label for="rsvp-name" class="block text-sm font-semibold text-olive-800 mb-1.5">Seu nome completo *</label>
+            <input id="rsvp-name" class="campo" type="text" autocomplete="name" maxlength="80"></div>
+          <div><label for="rsvp-status" class="block text-sm font-semibold text-olive-800 mb-1.5">Você poderá comparecer? *</label>
+            <select id="rsvp-status" class="campo" onchange="toggleRSVPAttendance()">
+              <option value="" disabled selected>Selecione…</option>
+              <option value="Sim">Sim, estarei lá</option>
+              <option value="Não">Infelizmente não poderei ir</option>
+            </select></div>
           <div id="rsvp-attend-fields" class="hidden space-y-5">
-            <div class="grid sm:grid-cols-3 gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-olive-700 mb-1.5">Total de pessoas (incluindo você) *</label>
-                <input id="rsvp-count" type="number" min="1" max="15" placeholder="Ex: 3" class="w-full px-4 py-3 rounded-xl border border-cream-border bg-cream-light text-sm focus:outline-none focus:border-olive-600">
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-olive-700 mb-1.5">Crianças de 0 a 5 anos</label>
-                <input id="rsvp-kids05" type="number" min="0" max="10" value="0" class="w-full px-4 py-3 rounded-xl border border-cream-border bg-cream-light text-sm focus:outline-none focus:border-olive-600">
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-olive-700 mb-1.5">Crianças de 6 a 12 anos</label>
-                <input id="rsvp-kids612" type="number" min="0" max="10" value="0" class="w-full px-4 py-3 rounded-xl border border-cream-border bg-cream-light text-sm focus:outline-none focus:border-olive-600">
-              </div>
+            <div><label for="rsvp-count" class="block text-sm font-semibold text-olive-800 mb-1.5">Total de pessoas, contando você *</label>
+              <input id="rsvp-count" class="campo" type="number" inputmode="numeric" min="1" max="15" value="1" oninput="montarAcompanhantes()"></div>
+            <div class="grid grid-cols-2 gap-3 items-end">
+              <div><label for="rsvp-kids05" class="block text-sm font-semibold text-olive-800 mb-1.5">Crianças de 0 a 5 anos</label><input id="rsvp-kids05" class="campo" type="number" inputmode="numeric" min="0" max="14" value="0" oninput="montarAcompanhantes()"></div>
+              <div><label for="rsvp-kids612" class="block text-sm font-semibold text-olive-800 mb-1.5">Crianças de 6 a 12 anos</label><input id="rsvp-kids612" class="campo" type="number" inputmode="numeric" min="0" max="14" value="0" oninput="montarAcompanhantes()"></div>
             </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-olive-700 mb-1.5">Nome completo de todos que vão (incluindo você) *</label>
-              <textarea id="rsvp-names" rows="3" placeholder="Um nome por linha" class="w-full px-4 py-3 rounded-xl border border-cream-border bg-cream-light text-sm focus:outline-none focus:border-olive-600"></textarea>
-            </div>
+            <p id="rsvp-adultos" class="text-sm text-olive-700" aria-live="polite"></p>
+            <div id="rsvp-acompanhantes" class="space-y-3"></div>
           </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-olive-700 mb-1.5">Deixe um recado para os noivos</label>
-            <textarea id="rsvp-msg" rows="3" placeholder="Opcional" class="w-full px-4 py-3 rounded-xl border border-cream-border bg-cream-light text-sm focus:outline-none focus:border-olive-600"></textarea>
-          </div>
-          <p id="rsvp-error" class="hidden text-sm text-red-700 font-medium"></p>
-
-          <button type="submit" class="w-full py-4 rounded-xl bg-olive-700 hover:bg-olive-900 text-white font-semibold text-sm tracking-wide transition shadow-md">
-            Enviar Confirmação de Presença
-          </button>
+          <div><label for="rsvp-msg" class="block text-sm font-semibold text-olive-800 mb-1.5">Recado para os noivos (opcional)</label>
+            <textarea id="rsvp-msg" class="campo" rows="3" maxlength="500"></textarea></div>
+          <p id="rsvp-error" role="alert" class="hidden text-base text-red-700 font-medium"></p>
+          <button type="submit" class="btn w-full py-4 rounded-xl bg-olive-700 hover:bg-olive-900 text-white font-semibold text-base">Revisar resposta</button>
         </form>
 
-        <div id="public-rsvp-success" class="hidden text-center py-8 space-y-4">
-          <div class="w-16 h-16 rounded-full bg-gold-100 text-gold-700 flex items-center justify-center text-3xl mx-auto">✓</div>
-          <h3 class="font-editorial text-3xl font-semibold text-olive-900">Presença Registrada com Sucesso!</h3>
-          <p class="text-sm text-olive-700 max-w-md mx-auto">
-            Falta só um passo: no WhatsApp que abriu, toque em <strong>Enviar</strong>. Se ele não abriu, use o botão abaixo. Mal podemos esperar pelo dia 13 de março de 2027!
-          </p>
-          <button onclick="resendRSVP()" class="px-5 py-2.5 rounded-full bg-olive-700 text-white text-xs font-semibold hover:bg-olive-900 transition">
-            Abrir WhatsApp novamente
-          </button>
-          <button onclick="resetPublicRSVPForm()" class="px-5 py-2.5 rounded-full bg-cream text-olive-800 text-xs font-semibold hover:bg-olive-100 transition">
-            Enviar outra confirmação
-          </button>
+        <div id="rsvp-review" class="hidden text-center space-y-4">
+          <h3 id="rsvp-review-title" tabindex="-1" class="font-editorial text-3xl font-semibold">Confira antes de enviar</h3>
+          <pre id="rsvp-preview" class="font-sans text-left text-base whitespace-pre-wrap break-words bg-cream-light border border-cream-border rounded-2xl p-4"></pre>
+          <div class="flex flex-col gap-2">
+            <a id="rsvp-send" href="#" target="_blank" rel="noopener" onclick="enviadoAoWhatsApp()" class="btn px-5 py-3 rounded-full text-sm font-semibold bg-olive-700 text-white">Abrir o WhatsApp</a>
+            <button type="button" onclick="corrigirRSVP()" class="btn px-5 py-3 rounded-full text-sm font-semibold bg-cream text-olive-900">Corrigir informações</button>
+          </div>
+        </div>
+
+        <div id="public-rsvp-success" class="hidden text-center space-y-4">
+          <h3 id="rsvp-ok-title" tabindex="-1" class="font-editorial text-3xl font-semibold">Falta apenas um passo!</h3>
+          <p id="rsvp-ok-text" class="text-base text-olive-700"></p>
+          <div class="flex flex-col gap-2">
+            <button type="button" onclick="resendRSVP()" class="btn px-5 py-3 rounded-full text-sm font-semibold bg-olive-700 text-white">Abrir WhatsApp novamente</button>
+            <button type="button" onclick="corrigirRSVP()" class="btn px-5 py-3 rounded-full text-sm font-semibold bg-cream text-olive-900">Corrigir informações</button>
+            <button type="button" onclick="copiar(textoRSVP, 'Mensagem copiada.')" class="btn px-5 py-3 rounded-full text-sm font-semibold bg-cream text-olive-900">Copiar mensagem</button>
+            <button type="button" onclick="resetPublicRSVPForm()" class="btn px-5 py-3 rounded-full text-sm font-semibold text-olive-700 underline">Fazer outra confirmação</button>
+          </div>
         </div>
       </div>
     </div>
@@ -492,7 +423,7 @@
   <section id="presentes-sec" class="py-14 sm:py-20 bg-cream">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600 block mb-2">Lista de Presentes</span>
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-700 block mb-2">Lista de Presentes</span>
         <h2 class="font-editorial text-4xl sm:text-5xl font-semibold text-olive-900 mb-3">Nossa Lua de Mel</h2>
         <div class="text-olive-700 text-sm sm:text-base space-y-3">
           <p>O que mais desejamos é ter vocês ao nosso lado, celebrando esse momento tão especial das nossas vidas.</p>
@@ -507,18 +438,18 @@
         <span class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold">PIX · Transferência direta e sem taxas</span>
         <h3 class="font-editorial text-3xl font-semibold mt-1 mb-2">Chave PIX do Casal</h3>
         <p id="pix-selected-gift-banner" class="text-xs sm:text-sm text-olive-200 mb-5">
-          Selecione um presente acima ou copie a chave diretamente abaixo:
+          Escolha um presente acima ou copie a chave diretamente abaixo:
         </p>
         <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-3.5 font-mono text-sm sm:text-base text-gold-200 mb-5 select-all break-all">
           (47) 99957-0275
         </div>
         <p class="text-xs text-olive-200 -mt-3 mb-5">Chave do tipo celular · em nome de Tamires</p>
         <div class="flex flex-wrap justify-center gap-3">
-          <button onclick="copyPixKey()" class="px-6 py-3 rounded-full bg-gold-500 hover:bg-gold-400 text-olive-950 font-bold text-xs sm:text-sm transition inline-flex items-center gap-2">
-            📋 Copiar Chave PIX
+          <button type="button" onclick="copyPixKey()" class="btn px-6 py-3 rounded-full bg-gold-500 hover:bg-gold-400 text-olive-950 font-bold text-xs sm:text-sm transition inline-flex items-center gap-2">
+            Copiar chave PIX
           </button>
         </div>
-        <p id="pix-feedback-msg" class="text-xs text-gold-200 mt-3 min-h-[18px]"></p>
+        <p id="pix-feedback-msg" role="status" class="text-xs text-gold-200 mt-3 min-h-[18px]"></p>
       </div>
     </div>
   </section>
@@ -526,63 +457,79 @@
   <section id="faq-sec" class="py-14 sm:py-20 bg-cream-light">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-10 sm:mb-12 reveal">
-        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-600 block mb-2">Dúvidas Frequentes</span>
+        <span class="text-xs font-semibold uppercase tracking-[0.22em] text-gold-700 block mb-2">Dúvidas Frequentes</span>
         <h2 class="font-editorial text-4xl font-semibold text-olive-900">Perguntas &amp; Respostas</h2>
       </div>
 
       <div class="space-y-3" id="faq-accordion">
-        <div class="bg-white rounded-2xl border border-cream-border overflow-hidden">
-          <button onclick="toggleFaqItem(0)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-olive-900 text-sm sm:text-base">
-            <span>Posso levar crianças? Como funciona no buffet?</span>
-            <span id="faq-icon-0" class="text-gold-600 text-xl font-bold transition-transform">+</span>
-          </button>
-          <div id="faq-body-0" class="hidden px-6 pb-5 text-sm text-olive-700 leading-relaxed">
-            Sim, crianças são muito bem-vindas! Crianças de 0 a 5 anos são isentas e de 6 a 12 anos contam como meia-entrada. Ao confirmar sua presença no formulário de RSVP acima, informe quantas crianças de cada faixa estarão com você.
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-cream-border overflow-hidden">
-          <button onclick="toggleFaqItem(1)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-olive-900 text-sm sm:text-base">
-            <span>Qual é o traje sugerido para a cerimônia e festa?</span>
-            <span id="faq-icon-1" class="text-gold-600 text-xl font-bold transition-transform">+</span>
-          </button>
-          <div id="faq-body-1" class="hidden px-6 pb-5 text-sm text-olive-700 leading-relaxed">
-            Social Completo. Para eles: terno, gravata e sapato social. Para elas: vestido longo na cor de sua preferência, evitando tons claros (off-white, gelo, champanhe, marfim, creme e similares) — vamos deixar o branco para a noiva!
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-cream-border overflow-hidden">
-          <button onclick="toggleFaqItem(2)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-olive-900 text-sm sm:text-base">
-            <span>Há estacionamento na cerimônia e na Guess Casa de Festas?</span>
-            <span id="faq-icon-2" class="text-gold-600 text-xl font-bold transition-transform">+</span>
-          </button>
-          <div id="faq-body-2" class="hidden px-6 pb-5 text-sm text-olive-700 leading-relaxed">
-            Sim! Ambos os locais contam com facilidade de estacionamento, e a Guess Casa de Festas possui estacionamento próprio. Se quiser aproveitar os brindes com tranquilidade, recomendamos o uso de Uber.
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-cream-border overflow-hidden">
-          <button onclick="toggleFaqItem(3)" class="w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-olive-900 text-sm sm:text-base">
-            <span>Até quando devo confirmar minha presença (RSVP)?</span>
-            <span id="faq-icon-3" class="text-gold-600 text-xl font-bold transition-transform">+</span>
-          </button>
-          <div id="faq-body-3" class="hidden px-6 pb-5 text-sm text-olive-700 leading-relaxed">
-            Pedimos que confirme sua presença até <strong>31 de janeiro de 2027</strong>, pois precisamos fechar a lista nominal com a Guess Casa de Festas até 26/02/2027.
-          </div>
-        </div>
+        <details class="bg-white rounded-2xl border border-cream-border">
+          <summary class="btn w-full !justify-between px-5 py-4 font-semibold text-base">Quais são os horários?<span class="faq-mais text-gold-700 text-2xl transition-transform" aria-hidden="true">+</span></summary>
+          <div class="px-5 pb-5 text-base text-olive-700 leading-relaxed">Chegada dos convidados às 18h, entrada dos padrinhos às 18h10 e da noiva às 18h30. A recepção é a partir das 19h30.</div>
+        </details>
+        <details class="bg-white rounded-2xl border border-cream-border">
+          <summary class="btn w-full !justify-between px-5 py-4 font-semibold text-base">Onde serão a cerimônia e a recepção?<span class="faq-mais text-gold-700 text-2xl transition-transform" aria-hidden="true">+</span></summary>
+          <div class="px-5 pb-5 text-base text-olive-700 leading-relaxed">Cerimônia na Comunidade Jesus Misericordioso (Rua das Violetas, 330, Boa Vista) e recepção na Guess Casa de Festas (Rua Nossa Senhora de Fátima, 15, Vila Cubatão), em Joinville.</div>
+        </details>
+        <details class="bg-white rounded-2xl border border-cream-border">
+          <summary class="btn w-full !justify-between px-5 py-4 font-semibold text-base">Qual é o traje?<span class="faq-mais text-gold-700 text-2xl transition-transform" aria-hidden="true">+</span></summary>
+          <div class="px-5 pb-5 text-base text-olive-700 leading-relaxed">Social Completo. Para eles: terno, gravata e sapato social. Para elas: vestido longo na cor de sua preferência, evitando tons claros (off-white, gelo, champanhe, marfim, creme e similares) — vamos deixar o branco para a noiva!</div>
+        </details>
+        <details class="bg-white rounded-2xl border border-cream-border">
+          <summary class="btn w-full !justify-between px-5 py-4 font-semibold text-base">Posso levar crianças?<span class="faq-mais text-gold-700 text-2xl transition-transform" aria-hidden="true">+</span></summary>
+          <div class="px-5 pb-5 text-base text-olive-700 leading-relaxed">Sim, crianças são muito bem-vindas! Crianças de 0 a 5 anos são isentas e de 6 a 12 anos contam como meia-entrada. Ao confirmar sua presença no formulário de confirmação, informe quantas crianças de cada faixa estarão com você.</div>
+        </details>
+        <details class="bg-white rounded-2xl border border-cream-border">
+          <summary class="btn w-full !justify-between px-5 py-4 font-semibold text-base">Há estacionamento?<span class="faq-mais text-gold-700 text-2xl transition-transform" aria-hidden="true">+</span></summary>
+          <div class="px-5 pb-5 text-base text-olive-700 leading-relaxed">Sim! Ambos os locais contam com facilidade de estacionamento, e a Guess Casa de Festas possui estacionamento próprio. Se quiser aproveitar os brindes com tranquilidade, recomendamos o uso de Uber.</div>
+        </details>
+        <details class="bg-white rounded-2xl border border-cream-border">
+          <summary class="btn w-full !justify-between px-5 py-4 font-semibold text-base">Até quando devo confirmar presença?<span class="faq-mais text-gold-700 text-2xl transition-transform" aria-hidden="true">+</span></summary>
+          <div class="px-5 pb-5 text-base text-olive-700 leading-relaxed">Pedimos que confirme sua presença até <strong>31 de janeiro de 2027</strong>, pois precisamos fechar a lista nominal com a Guess Casa de Festas até 26/02/2027.</div>
+        </details>
+        <details class="bg-white rounded-2xl border border-cream-border">
+          <summary class="btn w-full !justify-between px-5 py-4 font-semibold text-base">Como faço para presentear?<span class="faq-mais text-gold-700 text-2xl transition-transform" aria-hidden="true">+</span></summary>
+          <div class="px-5 pb-5 text-base text-olive-700 leading-relaxed">Se desejar, escolha um item na lista de presentes ou contribua com o valor que quiser, pelo PIX.</div>
+        </details>
       </div>
     </div>
   </section>
 
+  </main>
+
   <footer class="bg-olive-950 text-olive-300 py-14 text-center border-t border-white/10">
     <div class="flex justify-center text-gold-400 mb-3"><svg class="w-6 h-9" viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15.5 9 L16.5 4.5 L18.2 7.2 L20 3 L21.8 7.2 L23.5 4.5 L24.5 9 Z"/><path d="M15.5 10 C11 18 9 36 5 56 Q20 52 35 56 C31 36 29 18 24.5 10 Q20 8.6 15.5 10 Z"/><ellipse cx="20" cy="15.5" rx="2.6" ry="3.2"/><path d="M17 20 C15.5 30 15 42 14.5 53.5 M23 20 C24.5 30 25 42 25.5 53.5"/><path d="M18.6 31 L20 25.5 L21.4 31"/></svg></div>
     <div class="font-cinzel text-3xl text-white mb-2">Filipi <span class="font-editorial italic text-gold-400">&amp;</span> Tamires</div>
+    <div class="max-w-md mx-auto px-6 my-6 font-editorial text-xl text-olive-200 space-y-3"><p>Que alegria poder dividir esse momento com vocês. Estamos contando os dias para celebrar juntos o início da nossa família.</p><p class="italic">Com carinho,<br>Filipi &amp; Tamires<br>13.03.2027</p></div>
     <p class="font-editorial italic text-gold-200 mb-3">“Fazei tudo o que Ele vos disser.” — João 2,5</p>
     <p class="text-xs uppercase tracking-[0.25em] text-gold-400 mb-4">13 · Março · 2027 · Joinville, Santa Catarina</p>
   </footer>
 </div>
 
-<div id="app-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-olive-950 text-white px-5 py-3 rounded-2xl shadow-2xl border border-gold-400/30 text-xs sm:text-sm font-medium max-w-md text-center"></div>
+<nav id="bottom-nav" aria-label="Atalhos" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-cream-light border-t border-cream-border shadow-lg text-olive-800">
+  <div class="grid grid-cols-5 gap-1 px-1 py-1">
+    <button type="button" data-sec="hero-sec" onclick="scrollToSection('hero-sec')" class="flex flex-col items-center justify-center gap-0.5 min-h-[60px] rounded-xl text-xs font-medium "><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5.5 9.5V20h13V9.5"/></svg><span>Início</span></button><button type="button" data-sec="mapa-sec" onclick="scrollToSection('mapa-sec')" class="flex flex-col items-center justify-center gap-0.5 min-h-[60px] rounded-xl text-xs font-medium "><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Local</span></button><button type="button" data-sec="rsvp-sec" onclick="scrollToSection('rsvp-sec')" class="flex flex-col items-center justify-center gap-0.5 min-h-[60px] rounded-xl text-xs font-medium font-semibold border border-gold-400"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8.5 13.5l2.5 2.5 4.5-5"/></svg><span>Confirmar</span></button><button type="button" data-sec="presentes-sec" onclick="scrollToSection('presentes-sec')" class="flex flex-col items-center justify-center gap-0.5 min-h-[60px] rounded-xl text-xs font-medium "><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M3 7h18v3H3zM12 7v13M12 7S10.5 3 8.5 4 9 7 12 7zm0 0s1.500-4 3.500-3S15 7 12 7z"/></svg><span>Presentes</span></button>
+    <button type="button" data-sec="mais" aria-haspopup="dialog" onclick="document.getElementById('menu-mais').showModal()" class="flex flex-col items-center justify-center gap-0.5 min-h-[60px] rounded-xl text-xs font-medium"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Mais</span></button>
+  </div>
+</nav>
+<button type="button" id="topo" onclick="scrollToSection('hero-sec')" aria-label="Voltar ao topo" class="hidden fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-olive-800 text-white items-center justify-center"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<dialog id="menu-mais" aria-labelledby="mais-t"><div class="p-4"><div class="flex items-center justify-between mb-2"><h2 id="mais-t" class="font-editorial text-2xl font-semibold px-2">Mais</h2><button type="button" onclick="this.closest('dialog').close()" class="btn px-4 rounded-full text-sm font-semibold underline">Fechar</button></div>
+  <ul><li><button type="button" onclick="irPara('historia-sec')" class="btn w-full !justify-start px-4 rounded-xl text-base hover:bg-cream">Nossa História</button></li><li><button type="button" onclick="irPara('bencaos-sec')" class="btn w-full !justify-start px-4 rounded-xl text-base hover:bg-cream">Sob as bênçãos de Deus</button></li><li><button type="button" onclick="irPara('programacao-sec')" class="btn w-full !justify-start px-4 rounded-xl text-base hover:bg-cream">Programação</button></li><li><button type="button" onclick="irPara('traje-sec')" class="btn w-full !justify-start px-4 rounded-xl text-base hover:bg-cream">Traje</button></li><li><button type="button" onclick="irPara('faq-sec')" class="btn w-full !justify-start px-4 rounded-xl text-base hover:bg-cream">Perguntas frequentes</button></li><li><button type="button" onclick="downloadICS()" class="btn w-full !justify-start px-4 rounded-xl text-base hover:bg-cream">Salvar na agenda</button></li></ul></div></dialog>
+
+<dialog id="pix-dialog" aria-labelledby="pix-t"><div class="p-6 text-center space-y-3">
+  <h2 id="pix-t" class="font-editorial text-2xl font-semibold"></h2>
+  <p id="pix-valor" class="font-editorial text-4xl font-bold text-gold-700"></p>
+  <p class="text-base">Destinatária: <strong>Tamires</strong><br>Chave PIX (celular)</p>
+  <p class="font-mono text-lg bg-cream border border-cream-border rounded-xl py-3 select-all">(47) 99957-0275</p>
+  <button type="button" id="pix-copiar" onclick="copiarPixJanela()" class="btn w-full rounded-full bg-gold-700 text-white font-semibold">Copiar chave PIX</button>
+  <p id="pix-status" role="status" class="text-sm text-olive-700 min-h-[40px]"></p>
+  <p class="font-editorial italic text-lg">Obrigado pelo carinho!</p><button type="button" onclick="this.closest('dialog').close()" class="btn px-4 rounded-full text-sm font-semibold underline">Fechar</button></div></dialog>
+
+<dialog id="lightbox" aria-label="Fotografias"><div class="p-3 text-center">
+  <img id="lb-img" alt="" class="w-full max-h-[70vh] object-contain">
+  <div class="flex justify-between gap-2 mt-3"><button type="button" onclick="passarFoto(-1)" class="btn px-4 underline">Anterior</button><button type="button" onclick="this.closest('dialog').close()" class="btn px-4 rounded-full text-sm font-semibold underline">Fechar</button><button type="button" onclick="passarFoto(1)" class="btn px-4 underline">Próxima</button></div></div></dialog>
+
+<div id="app-toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-olive-950 text-white px-5 py-3 rounded-2xl shadow-2xl border border-gold-400/30 text-xs sm:text-sm font-medium max-w-md text-center"></div>
 
 <script>
 // ===== CONFIGURAÇÃO DO RSVP =====
@@ -591,7 +538,13 @@
 const WHATSAPP_NUMERO = '5547999570275';
 const EMAIL_RSVP = 'filipiperboni09@gmail.com';
 
-const WEDDING_DATE = new Date('2027-03-13T18:10:00-03:00');
+// Datas oficiais (horário de Brasília). Os textos da página são escritos à parte.
+const EVENTO = {
+  chegada: '2027-03-13T18:00:00-03:00',
+  noiva: '2027-03-13T18:30:00-03:00',
+  fimAgenda: '2027-03-14T05:00:00-03:00'
+};
+const WEDDING_DATE = new Date(EVENTO.noiva);
 const PIX_KEY = '47999570275';
 
 // ===== LINKS DE PAGAMENTO NO CARTÃO (Mercado Pago) =====
@@ -635,11 +588,13 @@ function escHtml(s) {
 
 window.scrollToSection = function(id) {
   const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 };
 
 function updateCountdown() {
   const diff = WEDDING_DATE - new Date();
+  document.getElementById('cd-grid').classList.toggle('hidden', diff <= 0);
+  document.getElementById('cd-fim').classList.toggle('hidden', diff > 0);
   const days = Math.max(0, Math.floor(diff / 86400000));
   const hours = Math.max(0, Math.floor((diff % 86400000) / 3600000));
   const mins = Math.max(0, Math.floor((diff % 3600000) / 60000));
@@ -654,59 +609,36 @@ function updateCountdown() {
   if (mEl) mEl.textContent = String(mins).padStart(2, '0');
   if (sEl) sEl.textContent = String(secs).padStart(2, '0');
 
-  const admDays = document.getElementById('adm-header-days');
-  if (admDays) admDays.textContent = days;
 }
 
-const STORY_CHAPTERS = [
-  {
-    img: 'assets/img/casal.webp',
-    badge: 'Capítulo I · Os Primeiros Passos',
-    caption: 'Entre conversas, viagens e planos, nasceu a certeza de caminharmos juntos.'
-  },
-  {
-    img: 'assets/img/pedido.webp',
-    badge: 'Capítulo II · O Pedido em Jaraguá do Sul',
-    caption: 'Diante da Chiesetta Alpina, o "sim" que mudou nossas vidas.'
-  },
-  {
-    img: 'assets/img/aliancas.jpg',
-    badge: 'Capítulo III · 13 de Março de 2027',
-    caption: 'Alianças prontas para o altar em Joinville!'
-  }
+const FOTOS = [
+  { src: 'assets/img/casal.webp', alt: 'Filipi e Tamires' },
+  { src: 'assets/img/pedido.webp', alt: 'Filipi beija o rosto de Tamires ao ar livre' }
 ];
+let fotoAtual = 0;
+function passarFoto(d) {
+  fotoAtual = (fotoAtual + d + FOTOS.length) % FOTOS.length;
+  const img = document.getElementById('lb-img');
+  img.src = FOTOS[fotoAtual].src; img.alt = FOTOS[fotoAtual].alt;
+}
+function abrirFoto(i) { fotoAtual = i; passarFoto(0); document.getElementById('lightbox').showModal(); }
+function irPara(id) { document.getElementById('menu-mais').close(); setTimeout(() => scrollToSection(id), 50); }
 
-window.selectStoryChapter = function(idx) {
-  const ch = STORY_CHAPTERS[idx];
-  if (!ch) return;
-  const img = document.getElementById('story-main-img');
-  const badge = document.getElementById('story-badge');
-  const cap = document.getElementById('story-caption');
-  if (img) img.src = ch.img;
-  if (badge) badge.textContent = ch.badge;
-  if (cap) cap.textContent = ch.caption;
-
-  [0, 1, 2].forEach(i => {
-    const card = document.getElementById('story-card-' + i);
-    if (card) {
-      card.className = (i === idx)
-        ? 'cursor-pointer p-6 rounded-2xl bg-white border-2 border-gold-500 shadow-md transition-all'
-        : 'cursor-pointer p-6 rounded-2xl bg-white border-2 border-cream-border hover:border-gold-400 transition-all shadow-sm';
-    }
-  });
-};
-
-window.selectVenueTab = function(v) {
-  const isIg = v === 'igreja';
-  document.getElementById('venue-card-igreja').classList.toggle('hidden', !isIg);
-  document.getElementById('venue-card-festa').classList.toggle('hidden', isIg);
-  document.getElementById('loc-btn-igreja').className = isIg
-    ? 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition bg-olive-800 text-white'
-    : 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition bg-cream text-olive-800 hover:bg-olive-100';
-  document.getElementById('loc-btn-festa').className = !isIg
-    ? 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition bg-olive-800 text-white'
-    : 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition bg-cream text-olive-800 hover:bg-olive-100';
-};
+// Só informa sucesso quando o navegador realmente copiou.
+async function copiarTexto(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+  (document.querySelector('dialog[open]') || document.body).appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+async function copiar(t, msg) {
+  showToast(await copiarTexto(t) ? msg : 'Não foi possível copiar. Selecione o texto e copie manualmente.');
+}
 
 function renderPublicGifts() {
   const grid = document.getElementById('public-gifts-grid');
@@ -719,14 +651,14 @@ function renderPublicGifts() {
     return `
     <div class="${g.val ? 'bg-white border-cream-border' : 'bg-cream-light border-gold-400 ring-1 ring-gold-400/30 lg:col-span-2'} rounded-3xl p-6 border hover:border-gold-500 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between text-center">
       <div>
-        <div class="text-4xl mb-3">${g.emoji}</div>
+        <div class="text-4xl mb-3" aria-hidden="true">${g.emoji}</div>
         <h4 class="font-editorial text-2xl font-semibold text-olive-900 mb-1">${escHtml(g.title)}</h4>
-        <p class="text-xs text-olive-600 mb-4">${escHtml(g.desc)}</p>
+        <p class="text-sm text-olive-600 mb-4">${escHtml(g.desc)}</p>
       </div>
       <div>
-        <div class="font-editorial text-3xl font-bold text-gold-600 mb-3">${valor}</div>
+        <div class="font-editorial text-3xl font-bold text-gold-700 mb-3">${valor}</div>
         <div class="flex gap-2">
-          <button onclick="selectGiftQuota(${idx})" class="flex-1 py-2.5 rounded-xl bg-cream hover:bg-gold-500 hover:text-olive-950 text-olive-900 font-semibold text-xs transition">📋 PIX</button>
+          <button onclick="selectGiftQuota(${idx})" type="button" aria-haspopup="dialog" class="btn flex-1 py-2.5 rounded-xl bg-cream hover:bg-gold-500 hover:text-olive-950 text-olive-900 font-semibold text-sm transition">Presentear</button>
           ${btnCartao}
         </div>
       </div>
@@ -737,145 +669,185 @@ function renderPublicGifts() {
 window.selectGiftQuota = function(idx) {
   const g = GIFTS_CATALOG[idx];
   if (!g) return;
-  const rotulo = `${g.title} (${g.val ? formatBRL(g.val) : 'valor livre'})`;
-  const banner = document.getElementById('pix-selected-gift-banner');
-  if (banner) {
-    banner.innerHTML = `🎁 Presente selecionado: <strong class="text-gold-300">${escHtml(rotulo)}</strong> — Copie a chave PIX abaixo:`;
-  }
-  copyPixKey(g.val ? `Chave PIX copiada para presentear "${g.title}" (${formatBRL(g.val)})!` : 'Chave PIX copiada! Envie o valor que preferir.');
-  document.getElementById('pix-selected-gift-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('pix-t').textContent = g.title;
+  document.getElementById('pix-valor').textContent = g.val ? formatBRL(g.val) : 'Valor livre';
+  document.getElementById('pix-status').textContent = '';
+  document.getElementById('pix-selected-gift-banner').textContent = 'Presente selecionado: ' + g.title + ' (' + (g.val ? formatBRL(g.val) : 'valor livre') + ')';
+  document.getElementById('pix-dialog').showModal();
 };
-
-window.copyPixKey = function(customMsg) {
-  const msg = customMsg || '✅ Chave PIX (47) 99957-0275 copiada com sucesso!';
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(PIX_KEY).then(() => {
-      document.getElementById('pix-feedback-msg').textContent = msg;
-      showToast(msg);
-    }).catch(() => fallbackCopyPix(msg));
-  } else {
-    fallbackCopyPix(msg);
-  }
+const PIX_OK = 'Chave copiada. Agora conclua o PIX no aplicativo do seu banco e confira o nome de quem recebe.';
+const PIX_FALHA = 'Não foi possível copiar. Toque e segure a chave (47) 99957-0275 para copiar.';
+window.copiarPixJanela = async function() {
+  document.getElementById('pix-status').textContent = await copiarTexto(PIX_KEY) ? PIX_OK : PIX_FALHA;
 };
-
-function fallbackCopyPix(msg) {
-  const ta = document.createElement('textarea');
-  ta.value = PIX_KEY;
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
+window.copyPixKey = async function() {
+  const msg = await copiarTexto(PIX_KEY) ? PIX_OK : PIX_FALHA;
   document.getElementById('pix-feedback-msg').textContent = msg;
-  showToast(msg);
-}
-
-window.toggleFaqItem = function(i) {
-  const body = document.getElementById('faq-body-' + i);
-  const icon = document.getElementById('faq-icon-' + i);
-  if (!body) return;
-  const isHidden = body.classList.contains('hidden');
-  body.classList.toggle('hidden', !isHidden);
-  if (icon) icon.textContent = isHidden ? '−' : '+';
 };
 
 window.downloadICS = function() {
+  const z = d => new Date(d).toISOString().replace(/[-:]|\.\d{3}/g, '');
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
+    'PRODID:-//Filipi e Tamires//Casamento//PT-BR',
+    'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
-    'DTSTART:20270313T210000Z',
-    'DTEND:20270314T080000Z',
+    'UID:casamento-20270313@filipietamires.github.io',
+    'DTSTAMP:' + z(new Date()),
+    'DTSTART:' + z(EVENTO.chegada),
+    'DTEND:' + z(EVENTO.fimAgenda),
     'SUMMARY:Casamento Filipi & Tamires',
-    'DESCRIPTION:Chegada à Comunidade Jesus Misericordioso às 18h. Entrada dos padrinhos às 18h10. Entrada da noiva às 18h30 em ponto. Recepção às 19h30 na Guess Casa de Festas.',
+    'DESCRIPTION:Chegada às 18h. Padrinhos às 18h10. Noiva às 18h30. Recepção às 19h30 na Guess Casa de Festas\\, Rua Nossa Senhora de Fátima\\, 15.',
     'LOCATION:Comunidade Jesus Misericordioso - Rua das Violetas\\, 330 - Boa Vista\\, Joinville - SC',
     'END:VEVENT',
     'END:VCALENDAR'
-  ].join('\r\n');
-  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
+  ];
+  // linhas longas dobradas conforme o padrão iCalendar
+  const texto = ics.map(l => l.match(/.{1,60}/g).join('\r\n ')).join('\r\n') + '\r\n';
+  const url = URL.createObjectURL(new Blob([texto], { type: 'text/calendar;charset=utf-8' }));
   const a = document.createElement('a');
-  a.href = url;
-  a.download = 'casamento-filipi-tamires.ics';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  showToast('📅 Evento baixado para sua agenda!');
+  a.href = url; a.download = 'casamento-filipi-tamires.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  showToast('Arquivo da agenda gerado. Toque nele para salvar o evento.');
 };
 
 let lastRSVPLink = '';
+let textoRSVP = '';
+const $ = id => document.getElementById(id);
+const inteiro = id => { const v = $(id).value.trim(); return /^\d+$/.test(v) ? Number(v) : NaN; };
+const limpo = v => v.replace(/\s+/g, ' ').trim();
+const nomeCompleto = v => limpo(v).split(' ').filter(p => /\p{L}/u.test(p)).length >= 2;
+
 window.toggleRSVPAttendance = function() {
-  const vai = document.getElementById('rsvp-status').value === 'Sim';
-  document.getElementById('rsvp-attend-fields').classList.toggle('hidden', !vai);
-  document.getElementById('rsvp-count').required = vai;
-  document.getElementById('rsvp-names').required = vai;
+  $('rsvp-attend-fields').classList.toggle('hidden', $('rsvp-status').value !== 'Sim');
+  montarAcompanhantes();
 };
+window.montarAcompanhantes = function() {
+  const total = inteiro('rsvp-count');
+  const box = $('rsvp-acompanhantes');
+  const kids = (inteiro('rsvp-kids05') || 0) + (inteiro('rsvp-kids612') || 0);
+  if (!(total >= 1 && total <= 15)) { $('rsvp-adultos').textContent = ''; return; }
+  $('rsvp-adultos').textContent = total - kids >= 1 ? 'Adultos: ' + (total - kids) : 'Confira a quantidade de crianças.';
+  const atuais = [...box.querySelectorAll('input')].map(i => i.value);
+  box.innerHTML = '';
+  for (let i = 0; i < total - 1; i++) {
+    box.insertAdjacentHTML('beforeend', `<div><label for="acomp-${i}" class="block text-sm font-semibold text-olive-800 mb-1.5">Nome completo do acompanhante ${i + 1} *</label><input id="acomp-${i}" class="campo" type="text" maxlength="80"></div>`);
+    $('acomp-' + i).value = atuais[i] || '';
+  }
+};
+
+function mostrarRSVP(qual) {
+  ['public-rsvp-form', 'rsvp-review', 'public-rsvp-success'].forEach(id => $(id).classList.toggle('hidden', id !== qual));
+}
 
 window.handlePublicRSVP = function(e) {
   e.preventDefault();
-  const errEl = document.getElementById('rsvp-error');
-  const fail = (m) => { errEl.textContent = m; errEl.classList.remove('hidden'); };
+  const errEl = $('rsvp-error');
   errEl.classList.add('hidden');
+  document.querySelectorAll('[aria-invalid]').forEach(c => c.removeAttribute('aria-invalid'));
+  const fail = (m, id) => { errEl.textContent = m; errEl.classList.remove('hidden'); $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); };
 
-  const name = document.getElementById('rsvp-name').value.trim();
-  const vai = document.getElementById('rsvp-status').value === 'Sim';
-  const msg = document.getElementById('rsvp-msg').value.trim();
-  let linhas;
+  const name = limpo($('rsvp-name').value);
+  if (!nomeCompleto(name)) return fail('Informe seu nome e sobrenome.', 'rsvp-name');
+  if (!$('rsvp-status').value) return fail('Diga se você poderá comparecer.', 'rsvp-status');
+  const vai = $('rsvp-status').value === 'Sim';
+  const msg = $('rsvp-msg').value.trim();
+  let linhas = ['Resposta: NÃO poderei ir'];
 
   if (vai) {
-    const count = parseInt(document.getElementById('rsvp-count').value, 10) || 0;
-    const k05 = parseInt(document.getElementById('rsvp-kids05').value, 10) || 0;
-    const k612 = parseInt(document.getElementById('rsvp-kids612').value, 10) || 0;
-    const nomes = document.getElementById('rsvp-names').value.split('\n').map(s => s.trim()).filter(Boolean);
-    if (count < 1) return fail('Informe o total de pessoas.');
-    if (k05 + k612 > count) return fail('O número de crianças não pode ser maior que o total de pessoas.');
-    if (!nomes.length) return fail('Informe o nome de quem vai.');
-    linhas = [
-      'Resposta: SIM, estaremos lá',
-      'Total de pessoas: ' + count,
-      'Crianças 0 a 5 anos: ' + k05,
-      'Crianças 6 a 12 anos: ' + k612,
-      '',
-      'Nomes:',
-      ...nomes.map(n => '- ' + n)
-    ];
-  } else {
-    linhas = ['Resposta: NÃO poderei ir'];
+    const count = inteiro('rsvp-count'), k05 = inteiro('rsvp-kids05'), k612 = inteiro('rsvp-kids612');
+    if (!(count >= 1 && count <= 15)) return fail('O total de pessoas deve ser de 1 a 15.', 'rsvp-count');
+    if (!(k05 >= 0)) return fail('Informe um número válido de crianças (0 se não houver).', 'rsvp-kids05');
+    if (!(k612 >= 0)) return fail('Informe um número válido de crianças (0 se não houver).', 'rsvp-kids612');
+    if (k05 + k612 > count - 1) return fail('As crianças não podem ocupar o lugar de quem está confirmando.', 'rsvp-kids05');
+    montarAcompanhantes();
+    const nomes = [name];
+    for (let i = 0; i < count - 1; i++) {
+      const n = limpo($('acomp-' + i).value);
+      if (!nomeCompleto(n)) return fail('Informe nome e sobrenome do acompanhante ' + (i + 1) + '.', 'acomp-' + i);
+      nomes.push(n);
+    }
+    linhas = ['Resposta: SIM, estaremos lá', 'Total de pessoas: ' + count, 'Adultos: ' + (count - k05 - k612),
+      'Crianças 0 a 5 anos: ' + k05, 'Crianças 6 a 12 anos: ' + k612, '', 'Nomes:', ...nomes.map(n => '- ' + n)];
   }
 
-  const texto = [
-    'Confirmação de presença – Casamento Filipi & Tamires (13/03/2027)',
-    '',
-    'Nome: ' + name,
-    ...linhas,
-    msg ? '' : null,
-    msg ? 'Recado: ' + msg : null
-  ].filter(l => l !== null).join('\n');
-
-  if (WHATSAPP_NUMERO) {
-    lastRSVPLink = 'https://wa.me/' + WHATSAPP_NUMERO.replace(/\D/g, '') + '?text=' + encodeURIComponent(texto);
-    window.open(lastRSVPLink, '_blank');
-  } else {
-    lastRSVPLink = 'mailto:' + EMAIL_RSVP + '?subject=' + encodeURIComponent('RSVP Casamento – ' + name) + '&body=' + encodeURIComponent(texto);
-    window.location.href = lastRSVPLink;
-  }
-  document.getElementById('public-rsvp-form').classList.add('hidden');
-  document.getElementById('public-rsvp-success').classList.remove('hidden');
-  showToast('Quase lá! Toque em Enviar no WhatsApp para concluir.');
+  textoRSVP = ['Confirmação de presença – Casamento Filipi & Tamires (13/03/2027)', '', 'Nome: ' + name, ...linhas,
+    ...(msg ? ['', 'Recado: ' + msg] : [])].join('\n');
+  lastRSVPLink = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(textoRSVP);
+  $('rsvp-preview').textContent = textoRSVP;
+  $('rsvp-send').href = lastRSVPLink;
+  mostrarRSVP('rsvp-review');
+  $('rsvp-review-title').focus();
 };
 
-window.resendRSVP = function() {
-  if (!lastRSVPLink) return;
-  if (lastRSVPLink.startsWith('mailto:')) window.location.href = lastRSVPLink;
-  else window.open(lastRSVPLink, '_blank');
+window.enviadoAoWhatsApp = function() {
+  const vai = $('rsvp-status').value === 'Sim';
+  setTimeout(() => {
+    $('rsvp-ok-text').textContent = 'Sua mensagem está pronta. Toque em Enviar no WhatsApp para concluir ' + (vai ? 'sua confirmação de presença.' : 'o envio da sua resposta. Sentiremos sua falta.');
+    mostrarRSVP('public-rsvp-success');
+    $('rsvp-ok-title').focus();
+  }, 100);
 };
-
+window.resendRSVP = function() { if (lastRSVPLink) window.open(lastRSVPLink, '_blank', 'noopener'); };
+window.corrigirRSVP = function() { mostrarRSVP('public-rsvp-form'); $('rsvp-name').focus(); };
 window.resetPublicRSVPForm = function() {
-  document.getElementById('public-rsvp-form').reset();
+  $('public-rsvp-form').reset();
+  $('rsvp-acompanhantes').innerHTML = '';
+  textoRSVP = lastRSVPLink = '';
   toggleRSVPAttendance();
-  document.getElementById('public-rsvp-form').classList.remove('hidden');
-  document.getElementById('public-rsvp-success').classList.add('hidden');
+  corrigirRSVP();
 };
+
+// Rascunho local: não perde o que foi digitado se a página recarregar ao voltar do WhatsApp.
+function initRascunho() {
+  const form = $('public-rsvp-form');
+  const KEY = 'rsvp-rascunho';
+  try {
+    const d = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (d) {
+      ['rsvp-name', 'rsvp-status', 'rsvp-count', 'rsvp-kids05', 'rsvp-kids612', 'rsvp-msg'].forEach(id => { if (d[id] != null) $(id).value = d[id]; });
+      toggleRSVPAttendance();
+      Object.keys(d).filter(k => k.startsWith('acomp-') && $(k)).forEach(k => $(k).value = d[k]);
+    }
+  } catch (e) {}
+  const salvar = () => {
+    const d = {};
+    form.querySelectorAll('input,select,textarea').forEach(c => d[c.id] = c.value);
+    try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  };
+  form.addEventListener('input', salvar);
+  form.addEventListener('change', salvar);
+  form.addEventListener('reset', () => { try { sessionStorage.removeItem(KEY); } catch (e) {} });
+}
+
+function initNavegacao() {
+  const botoes = [...document.querySelectorAll('#bottom-nav [data-sec]')];
+  const secoes = [...document.querySelectorAll('main section[id]')];
+  let pendente = false;
+  const atualizar = () => {
+    pendente = false;
+    let atual = 'hero-sec';
+    secoes.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) atual = s.id; });
+    const chave = botoes.some(b => b.dataset.sec === atual) ? atual : 'mais';
+    botoes.forEach(b => b.setAttribute('aria-current', String(b.dataset.sec === chave)));
+    const topo = $('topo');
+    topo.classList.toggle('lg:flex', scrollY > innerHeight);
+  };
+  addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } }, { passive: true });
+  atualizar();
+  const campo = el => el && el.matches && el.matches('input,textarea,select');
+  document.addEventListener('focusin', e => { if (campo(e.target)) document.body.classList.add('teclado'); });
+  document.addEventListener('focusout', () => setTimeout(() => { if (!campo(document.activeElement)) document.body.classList.remove('teclado'); }, 100));
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  let x0 = null;
+  const lb = $('lightbox');
+  lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+  lb.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) passarFoto(dx < 0 ? 1 : -1); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') passarFoto(-1); if (e.key === 'ArrowRight') passarFoto(1); });
+}
+
 let petalsAnimId = null;
 function initPetalsCanvas() {
   const canvas = document.getElementById('petals-canvas');
@@ -915,7 +887,11 @@ function initPetalsCanvas() {
     });
     petalsAnimId = requestAnimationFrame(draw);
   }
-  draw();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(petalsAnimId);
+    if (e.isIntersecting) draw();
+  }).observe(canvas);
 }
 
 function initScrollReveal() {
@@ -935,14 +911,16 @@ function initScrollReveal() {
 }
 
 let countdownIntervalId = null;
-window.onload = function() {
+document.addEventListener('DOMContentLoaded', function() {
   updateCountdown();
   if (countdownIntervalId) clearInterval(countdownIntervalId);
   countdownIntervalId = setInterval(updateCountdown, 1000);
   renderPublicGifts();
   initPetalsCanvas();
   initScrollReveal();
-};
+  initRascunho();
+  initNavegacao();
+});
 </script>
 </body>
 </html>
